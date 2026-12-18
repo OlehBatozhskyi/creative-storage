@@ -1,0 +1,25 @@
+name: Release
+# Pushing a tag vX.Y.Z publishes the jars in dist/ that carry that version as a GitHub release.
+# The mod's built-in updater reads the latest release.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find the jars of this version
+        id: files
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          ls dist/creative-storage-${V}+mc*.jar
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Creative Storage ${{ steps.files.outputs.version }}
+          body_path: dist/notes-${{ steps.files.outputs.version }}.md
+          files: dist/creative-storage-${{ steps.files.outputs.version }}+mc*.jar
+          make_latest: true
