@@ -1,6 +1,6 @@
 # Creative Storage
 
-Клиентский Fabric-мод для Minecraft 26.1.2: панель блоков, ItemSwapper, темы, Build Casino.
+Клиентский Fabric-мод для Minecraft 26.1.2, 26.3 и 26.4.1: панель блоков, ItemSwapper, темы, Build Casino.
 
 **Установка:** скачай jar из [Releases](../../releases/latest) и положи в папку `mods` (нужен Fabric API).
 Дальше мод обновляется сам: при запуске игры скачивает новую версию, после перезапуска она уже работает.
